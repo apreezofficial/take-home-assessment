@@ -1,0 +1,90 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Course;
+use App\Models\Instructor;
+use App\Models\Student;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class CourseFactory extends Factory
+{
+    protected $model = Course::class;
+
+    public function definition()
+    {
+        return [
+            'title' => $this->faker->sentence,
+            'description' => $this->faker->paragraph,
+            'instructor_id' => Instructor::factory(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ];
+    }
+}
+
+class StudentFactory extends Factory
+{
+    protected $model = Student::class;
+
+    public function definition()
+    {
+        return [
+            'name' => $this->faker->name,
+            'email' => $this->faker->unique()->safeEmail,
+            'password' => bcrypt('password'),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ];
+    }
+}
+
+class InstructorFactory extends Factory
+{
+    protected $model = Instructor::class;
+
+    public function definition()
+    {
+        return [
+            'name' => $this->faker->name,
+            'email' => $this->faker->unique()->safeEmail,
+            'password' => bcrypt('password'),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ];
+    }
+}
+
+class AssignmentFactory extends Factory
+{
+    protected $model = Assignment::class;
+
+    public function definition()
+    {
+        return [
+            'title' => $this->faker->sentence,
+            'description' => $this->faker->paragraph,
+            'course_id' => Course::factory(),
+            'due_date' => $this->faker->dateTimeBetween('now', '+1 month'),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ];
+    }
+}
+
+class SubmissionFactory extends Factory
+{
+    protected $model = Submission::class;
+
+    public function definition()
+    {
+        return [
+            'student_id' => Student::factory(),
+            'assignment_id' => Assignment::factory(),
+            'file_path' => $this->faker->filePath(),
+            'submitted_at' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ];
+    }
+}
